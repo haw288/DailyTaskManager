@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daily Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Daily Task Manager</h1>
+
+      <div class="controls">
+        <form id="task-form" class="task-form">
+          <input id="title" placeholder="Task title" required />
+          <input id="description" placeholder="Description" />
+          <button type="submit">Add Task</button>
+        </form>
+
+        <div class="action-buttons">
+          <button id="import-redmine">Get Tasks from Redmine</button>
+          <span id="import-status" class="status-text"></span>
+          <button id="export-excel">Export Completed to Excel</button>
+          <span id="export-status" class="status-text"></span>
+          <button id="file-settings-btn">File Setting</button>
+        </div>
+      </div>
+
+      <dialog id="file-settings-dialog" class="file-settings-dialog">
+        <form method="dialog" class="dialog-form">
+          <div class="dialog-header">
+            <div>
+              <h2>File Settings</h2>
+              <p>Select the Excel file and sheet to export completed tasks. The selected sheet names will appear once the file is loaded.</p>
+            </div>
+            <button id="close-dialog" class="dialog-close" type="button" aria-label="Close dialog">×</button>
+          </div>
+          <label class="file-picker-label">
+            Excel template
+            <div class="file-picker-row">
+              <button id="choose-export-file" type="button" class="file-picker-button">Select Excel file</button>
+              <span id="export-file-name" class="file-name">No file selected</span>
+            </div>
+          </label>
+          <label>
+            Sheet name
+            <select id="export-sheet">
+              <option value="">Select sheet</option>
+            </select>
+          </label>
+          <div class="dialog-buttons">
+            <button id="save-file-settings" type="button">Save</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div class="table-wrapper">
+        <table id="tasks-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Description</th>
+              <th>Created</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasks"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
